@@ -82,7 +82,7 @@ public class TownInfoWindow {
         v = v.replace("%peaceful%", getEnabledDisabled(town.isNeutral()));
         v = v.replace("%conquered%", getEnabledDisabled(town.isConquered()));
         String temp = "%skript_papiprice::";
-		temp = temp.concat(town.getUUID().toString()).concat("%")
+		temp = temp.concat(town.getUUID().toString()).concat("%");
         v = v.replace("%price%", temp);
 		v = PlaceholderAPI.setPlaceholders((OfflinePlayer) null, v);
 		
