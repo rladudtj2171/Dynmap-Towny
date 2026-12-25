@@ -16,6 +16,7 @@ import com.palmergames.bukkit.towny.object.Town;
 import com.palmergames.bukkit.towny.object.Translation;
 import com.palmergames.bukkit.towny.utils.TownRuinUtil;
 import com.palmergames.util.StringMgmt;
+import me.clip.placeholderapi.PlaceholderAPI;
 
 public class TownInfoWindow {
 
@@ -79,7 +80,9 @@ public class TownInfoWindow {
         v = v.replace("%public%", getEnabledDisabled(town.isPublic()));
         v = v.replace("%peaceful%", getEnabledDisabled(town.isNeutral()));
         v = v.replace("%conquered%", getEnabledDisabled(town.isConquered()));
-        
+		String temp = "%skript_price::";
+		v = v.replace("%price%", String.concat(town.getUUID().toString()).concat("%"));
+        v = PlaceholderAPI.setPlaceholders(null, v)
         
         /* Build flags */
         List<String> flags = new ArrayList<>();
