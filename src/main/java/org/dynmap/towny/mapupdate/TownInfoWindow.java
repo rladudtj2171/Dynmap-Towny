@@ -79,8 +79,11 @@ public class TownInfoWindow {
         v = v.replace("%public%", getEnabledDisabled(town.isPublic()));
         v = v.replace("%peaceful%", getEnabledDisabled(town.isNeutral()));
         v = v.replace("%conquered%", getEnabledDisabled(town.isConquered()));
-        
-        
+        String temp = "%skript_papiprice::";
+		temp = temp.concat(town.getUUID().toString()).concat("%")
+        v = v.replace("%price%", temp);
+		v = PlaceholderAPI.setPlaceholders((OfflinePlayer) null, v);
+		
         /* Build flags */
         List<String> flags = new ArrayList<>();
         flags.add(Translation.of("msg_perm_hud_pvp") + getEnabledDisabled(town.isPVP()));
