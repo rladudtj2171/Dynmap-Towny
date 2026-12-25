@@ -3,7 +3,7 @@ name: Build Plugin
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch: # Lets you click "Run workflow" manually
+  workflow_dispatch:
 
 jobs:
   build:
@@ -14,22 +14,16 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '25' # Change to '21' for Minecraft 1.21.x plugins
-          cache: gradle      # Change to 'maven' for pom.xml repos
+          java-version: '17' # Match pom.xml if your fork targets a different JDK (e.g., '21')
+          cache: maven
 
-      - name: Build with Gradle
-        run: |
-          chmod +x ./gradlew
-          ./gradlew build --no-daemon
-
-      # --- Replace the Gradle step above with this for Maven ---
-      # - name: Build with Maven
-      #   run: mvn -B clean package -DskipTests
+      - name: Build with Maven
+        run: mvn -B clean package -DskipTests
 
       - uses: actions/upload-artifact@v7
         with:
           name: plugin-jars
           path: |
-            build/libs/*.jar
-          # For Maven, use: target/*.jar (and exclude !target/original-*.jar)
+            target/*.jar
+            !target/original-*.jar
           if-no-files-found: error
