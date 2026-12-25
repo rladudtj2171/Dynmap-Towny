@@ -17,6 +17,8 @@ import com.palmergames.bukkit.towny.object.Translation;
 import com.palmergames.bukkit.towny.utils.TownRuinUtil;
 import com.palmergames.util.StringMgmt;
 
+import me.clip.placeholderapi.PlaceholderAPI;
+
 public class TownInfoWindow {
 
     public static String formatInfoWindow(Town town) {
