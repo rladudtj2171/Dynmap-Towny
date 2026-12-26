@@ -83,14 +83,14 @@ public class TownInfoWindow {
         v = v.replace("%peaceful%", getEnabledDisabled(town.isNeutral()));
         v = v.replace("%conquered%", getEnabledDisabled(town.isConquered()));
 
-        String temp = "%skript_papiprice::";
-		temp = temp.concat(town.getUUID().toString()).concat("%");
-        v = v.replace("%price%", temp);
+        String temp1 = "%skript_papiprice::";
+		temp1 = temp1.concat(town.getUUID().toString()).concat("%");
+        v = v.replace("%price%", temp1);
 		v = PlaceholderAPI.setPlaceholders((OfflinePlayer) null, v);
 
-        String temp = "%skript_papiresources::";
-		temp = temp.concat(town.getUUID().toString()).concat("%");
-        v = v.replace("%resources%", temp);
+        String temp2 = "%skript_papiresources::";
+		temp2 = temp2.concat(town.getUUID().toString()).concat("%");
+        v = v.replace("%resources%", temp2);
 		v = PlaceholderAPI.setPlaceholders((OfflinePlayer) null, v);
 		
         /* Build flags */
